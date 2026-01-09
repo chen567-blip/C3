@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>给你的元旦邀请</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      color: #333;
+    }
+
+    .card {
+      background: #fff;
+      width: 90%;
+      max-width: 360px;
+      padding: 24px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+
+    .text {
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #agree {
+      background: #ff4d6d;
+      color: #fff;
+      transform: scale(1);
+    }
+
+    #reject {
+      background: #ddd;
+      color: #555;
+      transform: scale(1);
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <div id="content" class="text">
+      这一年并不轻松<br>
+      但我很庆幸<br>
+      每一个重要的瞬间都有你<br><br>
+      元旦将至<br>
+      我想正式问你一件事
+    </div>
+
+    <div id="buttons" class="buttons">
+      <button id="agree">愿意和你携手同行</button>
+      <button id="reject">我再想想</button>
+    </div>
+  </div>
+
+  <script>
+    const rejectTexts = [
+      "你就同意了嘛～",
+      "真的不想一起跨年吗？",
+      "我已经开始紧张了",
+      "再考虑一下好不好",
+      "我可是很认真的哦",
+      "点不同意我会难过的"
+    ];
+
+    let rejectCount = 0;
+
+    const agreeBtn = document.getElementById("agree");
+    const rejectBtn = document.getElementById("reject");
+    const content = document.getElementById("content");
+    const buttons = document.getElementById("buttons");
+
+    rejectBtn.onclick = () => {
+      rejectCount++;
+      rejectBtn.innerText = rejectTexts[rejectCount % rejectTexts.length];
+
+      const agreeScale = 1 + rejectCount * 0.08;
+      const rejectScale = Math.max(0.5, 1 - rejectCount * 0.08);
+
+      agreeBtn.style.transform = `scale(${agreeScale})`;
+      rejectBtn.style.transform = `scale(${rejectScale})`;
+    };
+
+    agreeBtn.onclick = () => {
+      content.innerHTML = `
+        从第一眼开始<br>
+        到现在的每一天<br>
+        我越来越确定<br><br>
+        不是想陪你一阵子<br>
+        是想陪你很久很久<br><br>
+        这个1314<br>
+        不只是钱<br>
+        是我对你的笃定
+      `;
+      buttons.innerHTML = `
+        <button id="confirm" style="background:#ff4d6d;color:#fff;">
+          我收下了，也收下你
+        </button>
+      `;
+
+      document.getElementById("confirm").onclick = () => {
+        // 👉 这里放你的微信收款二维码链接
+        window.location.href = "https://example.com/wechat_qr.jpg";
+      };
+    };
+  </script>
+</body>
+</html>
